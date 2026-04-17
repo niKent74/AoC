@@ -10,27 +10,31 @@ def read_input(filename, sep, type):
     with open(filename, "rt") as f:
         input  = f.read().split(sep)
     
-    # print(input)
+    print(input)
     return input
 
 
 def part1(input):
-    invalid = 0
+    voltage = 0
     for line in input:
-        rg_start = int(line.split("-")[0])
-        rg_end = int(line.split("-")[1])
-        for i in range(rg_start, rg_end + 1):
-            # print(i)
-            if len(str(i)) % 2 == 0:
-                left = (str(i)[:len(str(i))//2])
-                # print(left)
-                right = (str(i)[len(str(i))//2:])
-                # print(right)
-                if left == right:
-                    #print(left, '=', right)
-                    invalid += i
-
-    print('Part one:', invalid)
+        print(line)
+        line_lst= [num for num in line]
+        print(len(line_lst))
+        first = 0
+        second = 0
+        for i in line_lst:
+            if first < int(i) * 10:
+                first = int(i) * 10
+            elif first > int(i) * 10 and second < int(i):
+                second = int(i)
+                
+                
+        print('first:', first)
+        print('second:', second)
+        
+        
+        
+    print('Part one:', voltage)
 
 
 def part2(input):
@@ -61,11 +65,11 @@ def part2(input):
 
 
 if __name__ == '__main__':
-    #input = read_input(TEST_INPUT_TXT, ",", "list")
-    input = read_input(INPUT_TXT, ",", "list")
+    input = read_input(TEST_INPUT_TXT, "\n", "list")
+    #input = read_input(INPUT_TXT, ",", "list")
     
     part1(input)
-    part2(input)
+    #part2(input)
 
 
 
